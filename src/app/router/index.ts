@@ -1,1 +1,3 @@
-export { AppRouter } from './appRouter';
+import { AppRouter } from './appRouter';
+
+export { AppRouter };

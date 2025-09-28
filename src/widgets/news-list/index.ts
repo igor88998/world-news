@@ -1,1 +1,3 @@
-export { NewsListWidget } from './ui/newsListWidget';
+import { NewsListWidget } from './ui/newsListWidget';
+
+export { NewsListWidget };

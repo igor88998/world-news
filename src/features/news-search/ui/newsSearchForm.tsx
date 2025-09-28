@@ -37,19 +37,6 @@ export const NewsSearchForm: React.FC<NewsSearchFormProps> = ({
 
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
           <Select
-            label="Мова"
-            placeholder="Оберіть мову"
-            value={form.watch('language')}
-            onChange={(value) => form.setValue('language', value)}
-            options={[
-              { value: 'uk', label: 'Українська' },
-              { value: 'en', label: 'English' },
-              { value: 'de', label: 'Deutsch' },
-              { value: 'fr', label: 'Français' },
-            ]}
-          />
-
-          <Select
             label="Сортування"
             placeholder="Оберіть сортування"
             value={form.watch('articlesSortBy')}

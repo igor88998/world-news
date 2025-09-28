@@ -1,1 +1,3 @@
-export { QueryProvider } from './queryProvider';
+import { QueryProvider } from './queryProvider';
+
+export { QueryProvider };

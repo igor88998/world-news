@@ -7,7 +7,7 @@ export const useNewsQuery = (options: NewsQueryOptions) => {
     queryKey: options.queryKey,
     queryFn: options.queryFn,
     enabled: options.enabled,
-    staleTime: options.staleTime || 5 * 60 * 1000, // 5 minutes
+    staleTime: options.staleTime || 5 * 60 * 1000,
     refetchOnWindowFocus: options.refetchOnWindowFocus || false,
   });
 };

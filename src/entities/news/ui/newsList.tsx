@@ -19,7 +19,7 @@ export const NewsList: React.FC<NewsListProps> = ({
 }) => {
   if (loading) {
     return (
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-2 xl:grid-cols-3 gap-4 md:gap-6">
+      <div className="grid grid-cols-3 sm:grid-cols-2 lg:grid-cols-2 xl:grid-cols-3 gap-4 md:gap-6">
         {Array.from({ length: 6 }).map((_, index) => (
           <div
             key={index}
@@ -49,7 +49,7 @@ export const NewsList: React.FC<NewsListProps> = ({
   }
 
   return (
-    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-2 xl:grid-cols-3 gap-4 md:gap-6">
+    <div className="grid grid-cols-3 sm:grid-cols-2 lg:grid-cols-2 xl:grid-cols-3 gap-4 md:gap-6">
       {articles.map((article, index) => (
         <NewsCard
           key={`${article.url || index}-${index}`}

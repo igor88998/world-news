@@ -1,1 +1,3 @@
-export { useNewsQuery } from './useNewsQuery';
+import { useNewsQuery } from './useNewsQuery';
+
+export { useNewsQuery };

@@ -1,2 +1,4 @@
-export { NewsFilter } from './ui/newsFilter';
-export { useNewsFilter } from './model/useNewsFilter';
+import { useNewsFilter } from './model/useNewsFilter';
+import { NewsFilter } from './ui/newsFilter';
+
+export { NewsFilter, useNewsFilter };

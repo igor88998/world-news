@@ -1,2 +1,4 @@
-export { NewsSearchForm } from './ui/newsSearchForm';
-export { useNewsSearch } from './model/useNewsSearch';
+import { useNewsSearch } from './model/useNewsSearch';
+import { NewsSearchForm } from './ui/newsSearchForm';
+
+export { NewsSearchForm, useNewsSearch };

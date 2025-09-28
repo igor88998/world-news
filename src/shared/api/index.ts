@@ -1,1 +1,3 @@
-export { newsApi } from './newsApi';
+import { newsApi } from './newsApi';
+
+export { newsApi };

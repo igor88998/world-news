@@ -1,1 +1,3 @@
-export { HomePage } from './ui/homePage';
+import { HomePage } from './ui/homePage';
+
+export { HomePage };
