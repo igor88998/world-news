@@ -1,0 +1,145 @@
+@import 'tailwindcss';
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@theme {
+  --color-primary-100: #00e599;
+  --color-primary-200: #00895c;
+  --color-primary-300: #29463e;
+  --color-primary-400: #1f332c;
+  --color-error: #ee695d;
+  --border-error: #ee695d;
+}
+
+@layer base {
+  html {
+    font-family: 'Satoshi', sans-serif;
+    font-weight: 500;
+    background: #ffffff;
+    touch-action: none;
+    -webkit-overflow-scrolling: none;
+    overflow: hidden;
+    overscroll-behavior: none;
+  }
+
+  body {
+    height: 100dvh;
+    width: 100dvw;
+    margin: 0;
+    display: flex;
+  }
+
+  #root {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    min-height: 100dvh;
+    width: 100%;
+  }
+
+  input {
+    &:-webkit-autofill:focus,
+    &:-webkit-autofill {
+      -webkit-box-shadow: 0 0 0 50px white inset;
+      -webkit-text-fill-color: black;
+      transition: background-color 5000s;
+    }
+  }
+}
+
+:root {
+  --font-size-cstmxxs: 14px;
+  --font-size-cstmxs: 16px;
+  --font-size-cstmsm: 18px;
+  --font-size-cstmmd: 24px;
+  --font-size-cstmlg: 32px;
+  --font-size-cstmxl: 40px;
+  --font-size-cstm2xl: 48px;
+  --font-size-cstm3xl: 52px;
+  --font-size-cstm4xl: 68px;
+}
+
+/* Create custom text size classes */
+.text-cstmxxs {
+  font-size: var(--font-size-cstmxxs);
+}
+
+.text-cstmxs {
+  font-size: var(--font-size-cstmxs);
+}
+
+.text-cstmsm {
+  font-size: var(--font-size-cstmsm);
+}
+
+.text-cstmmd {
+  font-size: var(--font-size-cstmmd);
+}
+
+.text-cstmlg {
+  font-size: var(--font-size-cstmlg);
+}
+
+.text-cstmxl {
+  font-size: var(--font-size-cstmxl);
+}
+
+.text-cstm2xl {
+  font-size: var(--font-size-cstm2xl);
+}
+
+.text-cstm3xl {
+  font-size: var(--font-size-cstm3xl);
+}
+
+.text-cstm4xl {
+  font-size: var(--font-size-cstm4xl);
+}
+
+@media (max-width: 1280px) {
+  :root {
+    --font-size-cstmxxs: 12px;
+    --font-size-cstmxs: 14px;
+    --font-size-cstmsm: 16px;
+    --font-size-cstmmd: 20px;
+    --font-size-cstmlg: 28px;
+    --font-size-cstmxl: 36px;
+    --font-size-cstm2xl: 42px;
+  }
+}
+
+@media (max-width: 1024px) {
+  :root {
+    --font-size-cstmxxs: 12px;
+    --font-size-cstmxs: 14px;
+    --font-size-cstmsm: 14px;
+    --font-size-cstmmd: 18px;
+    --font-size-cstmlg: 24px;
+    --font-size-cstmxl: 30px;
+    --font-size-cstm2xl: 36px;
+  }
+}
+
+@media (max-width: 640px) {
+  :root {
+    --font-size-cstmxxs: 12px;
+    --font-size-cstmxs: 14px;
+    --font-size-cstmsm: 12px;
+    --font-size-cstmmd: 16px;
+    --font-size-cstmlg: 24px;
+    --font-size-cstmxl: 26px;
+    --font-size-cstm2xl: 30px;
+  }
+
+  /* Hide scrollbar thumb globally */
+  * {
+    scrollbar-width: none; /* For Firefox */
+    -ms-overflow-style: none; /* For Internet Explorer */
+  }
+
+  *::-webkit-scrollbar {
+    display: none; /* For Chrome, Safari, and Edge */
+  }
+}

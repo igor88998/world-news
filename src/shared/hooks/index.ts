@@ -1,0 +1,1 @@
+export { useNewsQuery } from './useNewsQuery';
