@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 
 import { NewsDetailModal, NewsList } from '@/entities/news';
 import { useNews } from '@/entities/news';
@@ -19,6 +19,7 @@ export const NewsListWidget: React.FC = () => {
   } | null>(null);
   const [searchFormKey, setSearchFormKey] = useState(0);
   const [currentPage, setCurrentPage] = useState(1);
+  const newsListRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     if (searchParams) {
@@ -90,7 +91,15 @@ export const NewsListWidget: React.FC = () => {
 
   const handlePageChange = (page: number) => {
     setCurrentPage(page);
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+    setTimeout(() => {
+      if (newsListRef.current) {
+        newsListRef.current.scrollIntoView({
+          block: 'start',
+        });
+      } else {
+        window.scrollTo({ top: 0 });
+      }
+    }, 500);
   };
 
   return (
@@ -133,7 +142,7 @@ export const NewsListWidget: React.FC = () => {
             </div>
 
             {/* Список новин */}
-            <div className="xl:w-full xl:flex-1">
+            <div className="xl:w-full xl:flex-1" ref={newsListRef}>
               {/* Показуємо активні фільтри та пошук */}
               {(filterParams || searchParams) && (
                 <div className="mb-4 p-3 bg-blue-50 border border-blue-200 rounded-lg">
@@ -196,12 +205,14 @@ export const NewsListWidget: React.FC = () => {
                 </div>
               )}
 
-              <NewsList
-                articles={articles}
-                onArticleClick={handleArticleClick}
-                loading={isLoading}
-                error={error?.message}
-              />
+              <div>
+                <NewsList
+                  articles={articles}
+                  onArticleClick={handleArticleClick}
+                  loading={isLoading}
+                  error={error?.message}
+                />
+              </div>
 
               {/* Пагінація */}
               {pagination && (

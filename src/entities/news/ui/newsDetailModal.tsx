@@ -1,4 +1,6 @@
-import React from 'react';
+import { HiOutlineNewspaper } from 'react-icons/hi2';
+
+import React, { useState } from 'react';
 
 import type { NewsArticle } from '@/shared/types';
 
@@ -11,6 +13,7 @@ export const NewsDetailModal: React.FC<NewsDetailModalProps> = ({
   article,
   onClose,
 }) => {
+  const [imageError, setImageError] = useState(false);
   return (
     <div className="fixed inset-0 bg-black/80 flex items-center justify-center p-2 sm:p-4 z-50">
       <div className="bg-white rounded-lg max-w-4xl w-full max-h-[95vh] sm:max-h-[90vh] overflow-y-auto mx-2">
@@ -27,15 +30,20 @@ export const NewsDetailModal: React.FC<NewsDetailModalProps> = ({
             </button>
           </div>
 
-          {article.image && (
+          {article.image && !imageError ? (
             <img
               src={article.image}
               alt={article.title}
-              className="w-full h-64 object-cover rounded-lg mb-4"
-              onError={(e) => {
-                (e.target as HTMLImageElement).style.display = 'none';
-              }}
+              className="w-full h-auto object-cover rounded-lg mb-4"
+              onError={() => setImageError(true)}
             />
+          ) : (
+            <div className="w-full h-64 bg-gray-100 rounded-lg mb-4 flex items-center justify-center">
+              <div className="text-center">
+                <HiOutlineNewspaper className="w-16 h-16 text-gray-400 mx-auto mb-2" />
+                <p className="text-gray-500 text-sm">Немає зображення</p>
+              </div>
+            </div>
           )}
 
           <div className="mb-4">
@@ -53,7 +61,7 @@ export const NewsDetailModal: React.FC<NewsDetailModalProps> = ({
             </div>
             {article.authors && article.authors.length > 0 && (
               <p className="text-sm text-gray-600">
-                Автор: {article.authors.join(', ')}
+                Автор: {article.authors.map((author) => author.name).join(', ')}
               </p>
             )}
           </div>
